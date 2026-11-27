@@ -9,6 +9,9 @@
 <Seo
 	title="About Ananda Fiqri"
 	path="/about"
+	type="profile"
+	image="/og/about.png"
+	imageAlt="About Ananda Fiqri — Full-Stack Software Engineer and Technical Lead"
 	description="Ananda Fiqri’s path from full-stack JavaScript training to backend engineering, technical leadership, and independent products."
 />
 

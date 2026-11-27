@@ -9,7 +9,9 @@
 <Seo
 	title="Selected Work — Ananda Fiqri"
 	path="/work"
-	description="Engineering case studies across digital publishing, finance, mental wellbeing, and real-time social platforms."
+	image="/og/work.png"
+	imageAlt="Selected Work — Engineering case studies by Ananda Fiqri"
+	description="Engineering case studies across digital publishing, enterprise procurement, healthcare systems, and real-time social platforms."
 />
 <section class="shell article-page">
 	<h1>Selected work.</h1>

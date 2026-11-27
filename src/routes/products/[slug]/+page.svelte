@@ -13,7 +13,8 @@
 	title={`${product.name} — Ananda Fiqri`}
 	description={product.tagline}
 	path="/products/{product.slug}"
-	image="/media/{product.image}.webp"
+	image="/og/product-{product.slug}.png"
+	imageAlt={`${product.name} — ${product.tagline}`}
 />
 <article class="shell article-page">
 	<a class="text-link mb-6" href={resolve('/products')}>

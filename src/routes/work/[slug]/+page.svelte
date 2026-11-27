@@ -14,6 +14,11 @@
 	title={`${project.name} Case Study — Ananda Fiqri`}
 	description={project.teaser}
 	path="/work/{project.slug}"
+	type="article"
+	section={project.category}
+	tags={project.stack}
+	image="/og/work-{project.slug}.png"
+	imageAlt={`${project.name} — ${project.category} case study by Ananda Fiqri`}
 />
 <article class="shell article-page">
 	<a class="text-link mb-6" href={resolve('/work')}><ArrowLeft size={18} /> Selected work</a>

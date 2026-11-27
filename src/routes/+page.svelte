@@ -100,7 +100,14 @@
 	});
 </script>
 
-<Seo title="Ananda Fiqri — Software Engineer & Product Builder" person />
+<Seo
+	title="Ananda Fiqri — Software Engineer & Product Builder"
+	path="/"
+	image="/og/home.png"
+	imageAlt="Ananda Fiqri — Beyond the code. Software Engineer and Product Builder."
+	type="profile"
+	person
+/>
 
 <div class="story" bind:this={root}>
 	<section class="hero shell" aria-labelledby="intro-title">

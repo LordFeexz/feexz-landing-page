@@ -7,7 +7,9 @@
 <Seo
 	title="Lab — Ananda Fiqri"
 	path="/lab"
-	description="Small programming experiments by Ananda Fiqri in Rust, Python, OpenCV, and Astro."
+	image="/og/lab.png"
+	imageAlt="Lab — Programming experiments by Ananda Fiqri"
+	description="Small programming experiments by Ananda Fiqri including traffic-tracker, DAPS Official, Rust, Python, and OpenCV."
 />
 <section class="shell article-page">
 	<h1>Lab.</h1>

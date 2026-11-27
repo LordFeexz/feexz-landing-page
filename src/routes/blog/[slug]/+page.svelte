@@ -9,7 +9,15 @@
 	const description = $derived(article.blocks.find(({ tag }) => tag === 'p')?.text.slice(0, 152));
 </script>
 
-<Seo title={`${article.title} — Ananda Fiqri`} {description} path="/blog/{article.slug}" />
+<Seo
+	title={`${article.title} — Ananda Fiqri`}
+	{description}
+	path="/blog/{article.slug}"
+	type="article"
+	section="Engineering"
+	image="/og/blog-{article.slug}.png"
+	imageAlt={`${article.title} — Engineering note by Ananda Fiqri`}
+/>
 <article class="shell article-page writing-page">
 	<a class="text-link mb-6" href={resolve('/blog')}><ArrowLeft size={18} /> Writing</a>
 	<h1>{article.title}</h1>

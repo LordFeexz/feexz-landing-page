@@ -9,6 +9,8 @@
 <Seo
 	title="Writing — Ananda Fiqri"
 	path="/blog"
+	image="/og/blog.png"
+	imageAlt="Writing — Engineering notes by Ananda Fiqri"
 	description="Ananda Fiqri’s engineering notes on APIs, database behavior, and JavaScript."
 />
 <section class="shell article-page">

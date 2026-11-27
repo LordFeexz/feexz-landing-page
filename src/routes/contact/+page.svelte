@@ -8,7 +8,9 @@
 <Seo
 	title="Contact — Ananda Fiqri"
 	path="/contact"
-	description="Connect with Ananda Fiqri on LinkedIn, GitHub, Instagram, or Discord."
+	image="/og/contact.png"
+	imageAlt="Contact Ananda Fiqri — LinkedIn, GitHub, Instagram, Discord, and Email"
+	description="Connect with Ananda Fiqri on LinkedIn, GitHub, Instagram, Discord, or email."
 />
 
 <section class="shell article-page contact-page">

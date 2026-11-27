@@ -9,6 +9,8 @@
 <Seo
 	title="Independent Products — Ananda Fiqri"
 	path="/products"
+	image="/og/products.png"
+	imageAlt="Independent Products — Role Mate, Digitool, Blog Press, and HorasTech"
 	description="Explore Role Mate, Digitool, Blog Press, and HorasTech by Ananda Fiqri."
 />
 <section class="shell article-page">
