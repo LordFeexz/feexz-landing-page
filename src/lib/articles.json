@@ -1,0 +1,576 @@
+[
+	{
+		"slug": "async-api",
+		"blocks": [
+			{
+				"tag": "p",
+				"text": "📂 Imagine you have an API that allows users to upload CSV files. The problem is that the uploaded file might contain +1 million records 😱."
+			},
+			{
+				"tag": "p",
+				"text": "⏳ Each uploaded file could take 1-5 minutes to process. If you implement a synchronous REST API that waits for the processing to finish before responding, it will significantly impact the user experience 🥴. Not to mention the issues caused if they refresh or upload the file again."
+			},
+			{
+				"tag": "p",
+				"text": "🤔 So, how can you handle this?"
+			},
+			{
+				"tag": "p",
+				"text": "You can implement an async API 🚀."
+			},
+			{
+				"tag": "h3",
+				"text": "🔍 What is an async API?"
+			},
+			{
+				"tag": "p",
+				"text": "With this approach:"
+			},
+			{
+				"tag": "p",
+				"text": "1️⃣ The Server Responds Immediately ✅When a file is uploaded, the server only validates that the file has been received, then quickly responds without fully processing the data at that moment."
+			},
+			{
+				"tag": "p",
+				"text": "2️⃣ Process the Data in the Background 🛠️The uploaded data will be added to a queue or handed over to a worker running asynchronously on the server."
+			},
+			{
+				"tag": "p",
+				"text": "3️⃣ Provide an Endpoint to Track Progress 🔄Users can check the processing status via another endpoint, such as whether the file is still being processed, completed, or failed."
+			},
+			{
+				"tag": "p",
+				"text": "🎯 **The Result?**The system becomes more efficient ⚡, the server isn't overloaded 🖥️, and users don’t have to wait for a long time ⏱️."
+			},
+			{
+				"tag": "p",
+				"text": "Async API is the solution for handling heavy tasks while delivering a better user experience 💡."
+			}
+		],
+		"title": "Async API"
+	},
+	{
+		"slug": "database-transaction",
+		"blocks": [
+			{
+				"tag": "p",
+				"text": "A Database transaction is one or more database operations executed as a single unit of work, which ensures that changes to the data occur completely or not at all. It is important in database systems to ensure data consistency and integrity. In transactions, there are four main properties that are often referred to as ACID:"
+			},
+			{
+				"tag": "li",
+				"text": "Atomicity 🔒: guarantees that all operations in a transaction are fully executed or none are executed at all. In case of failure of any of the operations, then the entire transaction will be canceled."
+			},
+			{
+				"tag": "li",
+				"text": "Consistency 📏: ensuring that the processed data meets all the rules and restrictions that have been defined in the database."
+			},
+			{
+				"tag": "li",
+				"text": "Isolation 🛡️: provides isolation so that transactions running simultaneously do not affect each other."
+			},
+			{
+				"tag": "li",
+				"text": "Durability 💾: guarantees that changes made by completed transactions will remain stored even in the event of a system outage."
+			},
+			{
+				"tag": "h2",
+				"text": "Examples Of Database Transaction Use Cases 💡"
+			},
+			{
+				"tag": "p",
+				"text": "Transactions are very important in the financial system, for example, when a user transfers funds between accounts. The operation includes two important steps:"
+			},
+			{
+				"tag": "li",
+				"text": "Reduce the sender's account balance 💸."
+			},
+			{
+				"tag": "li",
+				"text": "Add to the recipient's account balance 💰."
+			},
+			{
+				"tag": "p",
+				"text": "If only one operation is successful, then the balance in one of the accounts will not match. Using transactions, these two operations are executed as a single unit of work. If one of the operations fails, the entire transaction will be canceled 🔄."
+			},
+			{
+				"tag": "h2",
+				"text": "Steps in Database Transaction 📝"
+			},
+			{
+				"tag": "p",
+				"text": "Here are the general steps in running a database transaction:"
+			},
+			{
+				"tag": "li",
+				"text": "Begin Transaction 🏁: start a transaction."
+			},
+			{
+				"tag": "li",
+				"text": "Execute database operations 🔄: such as INSERT, UPDATE, or DELETE."
+			},
+			{
+				"tag": "li",
+				"text": "Commit ✅: stores changes permanently in the database after all operations in the transaction have been successfully executed."
+			},
+			{
+				"tag": "li",
+				"text": "Rollback ⏪: restores the database to its original state in the event of a failure in one of the operations, so that no changes are saved."
+			},
+			{
+				"tag": "h2",
+				"text": "Isolation Level Type 🔐"
+			},
+			{
+				"tag": "p",
+				"text": "The Isolation level determines the degree to which a transaction should be isolated from other transactions. Here are some commonly used types of isolation levels:"
+			},
+			{
+				"tag": "li",
+				"text": "Read Uncommitted 👀: allows a transaction to read changes that have not been saved (not yet committed) by another transaction."
+			},
+			{
+				"tag": "li",
+				"text": "Read Committed 📖: a transaction can only read data that has been committed by another transaction."
+			},
+			{
+				"tag": "li",
+				"text": "Repeatable Read 🔄: prevents another transaction from changing the data being read by the current transaction until the transaction is completed."
+			},
+			{
+				"tag": "li",
+				"text": "Serializable 🔒: provides the highest level of isolation by ensuring that transactions run as if in sequence one at a time, without any transactions running concurrently."
+			},
+			{
+				"tag": "h2",
+				"text": "Database Transaction Implementation 🖥️"
+			},
+			{
+				"tag": "p",
+				"text": "Examples of transaction implementation in SQL:"
+			},
+			{
+				"tag": "pre",
+				"text": "BEGIN TRANSACTION;\n\nUPDATE account SET balance = balance - 100 WHERE account_id = 1;\n\nUPDATE account SET balance = balance + 100 WHERE account_id = 2;\n\nCOMMIT;"
+			},
+			{
+				"tag": "p",
+				"text": "In the code above, the first UPDATE operation reduces the balance of Account 1 by 100, then the second UPDATE adds the balance of Account 2 by 100. If one of the operations fails, we can perform a ROLLBACK to restore the database to its original state 🔄."
+			}
+		],
+		"title": "Database Transaction"
+	},
+	{
+		"slug": "deadlock",
+		"blocks": [
+			{
+				"tag": "p",
+				"text": "A Deadlock is a condition in which two or more transactions are waiting for each other to release the lock on the data they need. This causes the transaction process to get \"stuck\" 🚫 and prevents any transaction from continuing."
+			},
+			{
+				"tag": "h3",
+				"text": "📝 Example"
+			},
+			{
+				"tag": "p",
+				"text": "Imagine there are two bank accounts, A and B, both with sufficient balance to make transfers. Here’s how a deadlock might happen:"
+			},
+			{
+				"tag": "li",
+				"text": "Transaction 1:\n\n👤 User A wants to transfer money to account B.\n🔒 Transaction 1 acquires a lock on account A.\n🔄 Transaction 1 then tries to acquire a lock on account B, but B is already locked by Transaction 2.\n⏳ Transaction 1 must wait until Transaction 2 releases the lock on B."
+			},
+			{
+				"tag": "li",
+				"text": "Transaction 2:\n\n👤 User B wants to transfer money to account A.\n🔒 Transaction 2 acquires a lock on account B.\n🔄 Transaction 2 then tries to acquire a lock on account A, but A is already locked by Transaction 1.\n⏳ Transaction 2 must wait until Transaction 1 releases the lock on A."
+			},
+			{
+				"tag": "h3",
+				"text": "⚠️ Deadlock Situation"
+			},
+			{
+				"tag": "li",
+				"text": "Both transactions wait for each other: Transaction 1 waits for Transaction 2 to release the lock on B, while Transaction 2 waits for Transaction 1 to release the lock on A."
+			},
+			{
+				"tag": "li",
+				"text": "No progress: Because both transactions are waiting, neither can complete. The system appears to be in a \"stuck\" 💫 deadlock state."
+			},
+			{
+				"tag": "h3",
+				"text": "❓ Why Does Deadlock Happen?"
+			},
+			{
+				"tag": "li",
+				"text": "Different order of data access: When transactions access data in different sequences, conflicts over locks can arise."
+			},
+			{
+				"tag": "li",
+				"text": "Lack of deadlock prevention mechanisms: If the database lacks the ability to detect or prevent deadlocks, this condition can easily occur."
+			},
+			{
+				"tag": "h3",
+				"text": "🔍 How To Prevent Deadlock?"
+			},
+			{
+				"tag": "li",
+				"text": "Assign a lock sequence: Define a strict order for acquiring locks on resources. For example, always lock accounts with smaller IDs first 🔢."
+			},
+			{
+				"tag": "li",
+				"text": "Use timeout: Set a timeout ⏰ for waiting on locks. If a transaction doesn’t acquire a lock within the allotted time, it’s canceled and can retry later."
+			},
+			{
+				"tag": "li",
+				"text": "Detect and resolve deadlocks: Enable the database system to automatically detect deadlock conditions and choose one transaction to cancel so others can proceed."
+			},
+			{
+				"tag": "h3",
+				"text": "🚀 The Importance of Preventing Deadlock"
+			},
+			{
+				"tag": "p",
+				"text": "Deadlocks can degrade the database’s performance 📉 and even lead to inconsistent data. Understanding the deadlock mechanism and applying preventive strategies is essential for reliable database management."
+			}
+		],
+		"title": "Deadlock"
+	},
+	{
+		"slug": "database-lock",
+		"blocks": [
+			{
+				"tag": "p",
+				"text": "A database lock is a mechanism used to control access to data in a database. Its purpose is to prevent multiple users from changing the same data at the same time, thus avoiding conflicts or corrupted data."
+			},
+			{
+				"tag": "h2",
+				"text": "🔒 Why Must It Be Locked?"
+			},
+			{
+				"tag": "li",
+				"text": "Data Consistency: Ensures data is always accurate and consistent."
+			},
+			{
+				"tag": "li",
+				"text": "Data Integrity: Prevents data from being corrupted due to simultaneous changes (race conditions)."
+			},
+			{
+				"tag": "li",
+				"text": "Optimal Performance: Helps optimize database performance by organizing the order of data access."
+			},
+			{
+				"tag": "h2",
+				"text": "🔍 Types of Database Lock"
+			},
+			{
+				"tag": "p",
+				"text": "In general, there are two main types of database locks:"
+			},
+			{
+				"tag": "li",
+				"text": "Shared Lock (Read):\n\nGiven when a user wants to read data.\nMultiple users can have a shared lock on the same data simultaneously."
+			},
+			{
+				"tag": "li",
+				"text": "Exclusive Lock (Write):\n\nGiven when a user wants to change data.\nOnly one user can have an exclusive lock on certain data at a time."
+			},
+			{
+				"tag": "h2",
+				"text": "💡 Example"
+			},
+			{
+				"tag": "p",
+				"text": "Imagine we have a table called \"bank_account.\" If two users try to withdraw money from the same account at the same time without a lock, there could be a balance calculation error. With a lock, only one user can access the account at a time."
+			},
+			{
+				"tag": "h2",
+				"text": "🕒 When Should Locks Be Used?"
+			},
+			{
+				"tag": "li",
+				"text": "Transactions: For operations (like money transfers) that must be treated as a single unit."
+			},
+			{
+				"tag": "li",
+				"text": "Updating Data: When making changes to data in tables."
+			},
+			{
+				"tag": "li",
+				"text": "Concurrent Access: When multiple users need to access the same data."
+			},
+			{
+				"tag": "blockquote",
+				"text": "⚠️ Note: Careless use of database locks can lead to a Deadlock. This is a condition where two or more transactions are waiting for each other to release a lock, resulting in a standstill where no transaction can proceed."
+			}
+		],
+		"title": "Database Lock"
+	},
+	{
+		"slug": "currying-function",
+		"blocks": [
+			{
+				"tag": "p",
+				"text": "Currying is a technique in functional programming in which a function with many arguments is transformed into a series of functions that each accept one argument.\nThis means that a function that initially requires multiple arguments,\nafter \"currying,\" will become a sequential function, where each function requires only one argument and returns another function that is ready to accept the next argument."
+			},
+			{
+				"tag": "h2",
+				"text": "Example Currying in TypeScript"
+			},
+			{
+				"tag": "p",
+				"text": "In the example above, the addEmployee function is an example of implementing currying implicitly in TypeScript in the implementation of thunk Redux.\nThis can be seen from the structure of the function called incrementally, where the first function addEmployee receives data parameters and returns another function that receives dispatch and getState from Redux.\nThen, this function generates a Promise that runs an async process."
+			},
+			{
+				"tag": "h2",
+				"text": "Benefits of Currying 🚀"
+			},
+			{
+				"tag": "p",
+				"text": "Reusability: Allows the creation of new functions from existing ones by partially filling in the arguments. ♻️\nFunction Composition: Facilitates the arrangement of several functions together (function composition). 🔗\nModular Code: Allows for more flexible and modular code as each function focuses on only one argument. 🛠️"
+			}
+		],
+		"title": "Currying Function"
+	},
+	{
+		"slug": "status-code-always-200",
+		"blocks": [
+			{
+				"tag": "blockquote",
+				"text": "“Just use status code 200; we’ll put the actual error code in the body so it doesn’t cause frontend errors.”"
+			},
+			{
+				"tag": "p",
+				"text": "Ever heard this statement? While it might seem practical, this approach is not recommended as it can confuse clients. If you’re using logging tools like ELK, Datadog, and others, this method can make these tools less effective."
+			},
+			{
+				"tag": "h2",
+				"text": "⚠️ Drawbacks of Using Status Code 200 for All Responses"
+			},
+			{
+				"tag": "p",
+				"text": "Here are the disadvantages of this approach:"
+			},
+			{
+				"tag": "li",
+				"text": "📉 Inaccurate Log Data:\nMonitoring systems might misinterpret issues as successes because every response has a 200 OK status."
+			},
+			{
+				"tag": "li",
+				"text": "🔍 Difficult Troubleshooting:\nSince every status is set to 200, developers have to read the response body to detect errors, which slows down troubleshooting."
+			},
+			{
+				"tag": "li",
+				"text": "📊 Inaccurate Monitoring Dashboards:\nThis approach can misrepresent monitoring metrics, potentially hiding issues that should be detected, like a rise in 500 errors or invalid requests."
+			},
+			{
+				"tag": "li",
+				"text": "🚫 Ineffective Automated Alerts:\nMonitoring tools like New Relic or AWS CloudWatch rely on status codes for automated alerts. By sending all responses with a 200 OK status, automatic alerts may not trigger correctly, allowing serious issues to go unnoticed."
+			},
+			{
+				"tag": "li",
+				"text": "⚙️ Non-Standard HTTP Compliance:\nThis approach deviates from HTTP standards, making the application harder for teams and tools aligned with these standards to understand and manage."
+			},
+			{
+				"tag": "h2",
+				"text": "💡 Tips for Handling Client-Side Errors"
+			},
+			{
+				"tag": "p",
+				"text": "If you’re struggling to handle errors thrown by certain dependencies like Axios, consider adding the 'validateStatus' option to your Axios instance."
+			},
+			{
+				"tag": "p",
+				"text": "The validateStatus function takes a single statusCode argument (status: number) and returns a boolean. If not specified, the default is:"
+			},
+			{
+				"tag": "pre",
+				"text": "validateStatus: (s) => s < 400;"
+			},
+			{
+				"tag": "p",
+				"text": "With this configuration, you can customize which statuses the client considers errors without changing the server's status codes."
+			}
+		],
+		"title": "status code always 200?"
+	},
+	{
+		"slug": "axios-vs-fetch",
+		"blocks": [
+			{
+				"tag": "p",
+				"text": "When building JavaScript applications, handling HTTP requests effectively is crucial, Axios and Fetch are two popular methods for achieving this. Here's a look at what each method offers, their pros and cons, and when to choose one over the other."
+			},
+			{
+				"tag": "h2",
+				"text": "🔹 What is Fetch?"
+			},
+			{
+				"tag": "p",
+				"text": "Fetch is a built-in JavaScript API, introduced in ES6, that allows frontend applications to make asynchronous HTTP requests without any additional dependencies.\nFetch is a native method available in modern browsers, providing a flexible way to work with different request types and customize requests."
+			},
+			{
+				"tag": "h4",
+				"text": "Advantages of Fetch:"
+			},
+			{
+				"tag": "li",
+				"text": "Standard API: Supported natively by browsers, making it ideal for projects aiming to reduce dependencies."
+			},
+			{
+				"tag": "li",
+				"text": "Flexible: Easily handles various HTTP request types (GET, POST, etc.)."
+			},
+			{
+				"tag": "li",
+				"text": "Lightweight: No need for extra libraries, keeping the project size minimal."
+			},
+			{
+				"tag": "h4",
+				"text": "Disadvantages of Fetch:"
+			},
+			{
+				"tag": "li",
+				"text": "Error Handling: Fetch only fails on network issues, so handling HTTP errors requires additional code (such as checking response statuses)."
+			},
+			{
+				"tag": "li",
+				"text": "No Timeout: Unlike Axios, Fetch doesn't have built-in timeout support, which means you need to implement a timeout manually."
+			},
+			{
+				"tag": "li",
+				"text": "Manual JSON Parsing: Fetch doesn't automatically parse JSON, so you’ll need to call .json() on the response object to retrieve JSON data."
+			},
+			{
+				"tag": "h2",
+				"text": "🔹 What is Axios?"
+			},
+			{
+				"tag": "p",
+				"text": "Axios is an external HTTP request library with enhanced features to simplify response handling and error management.\nAxios is a powerful HTTP client available as a third-party library, providing greater control over requests and error handling."
+			},
+			{
+				"tag": "h4",
+				"text": "Advantages of Axios:"
+			},
+			{
+				"tag": "li",
+				"text": "Automatic JSON Parsing: Axios formats responses to JSON by default, saving additional coding steps."
+			},
+			{
+				"tag": "li",
+				"text": "Enhanced Error Handling: Axios handles HTTP and network errors in a more predictable way, making it easier to manage failed requests."
+			},
+			{
+				"tag": "li",
+				"text": "Timeout Support: Built-in timeout options help you set limits on response times without needing extra code."
+			},
+			{
+				"tag": "h4",
+				"text": "Disadvantages of Axios:"
+			},
+			{
+				"tag": "li",
+				"text": "Extra Dependency: Unlike Fetch, Axios requires installation (npm install axios), which may add a bit to your project's bundle size."
+			},
+			{
+				"tag": "li",
+				"text": "Potential Overhead: For projects with simple requests, Axios might be more than necessary."
+			},
+			{
+				"tag": "h2",
+				"text": "💡 Which One is Better?"
+			},
+			{
+				"tag": "p",
+				"text": "For small projects or cases with straightforward requests, Fetch may be sufficient. However, if your project needs advanced features, better error handling, or timeout capabilities, Axios is often the better choice."
+			},
+			{
+				"tag": "p",
+				"text": "Which one do you prefer?"
+			}
+		],
+		"title": "Axios vs Fetch"
+	},
+	{
+		"slug": "pure-function",
+		"blocks": [
+			{
+				"tag": "p",
+				"text": "Have you ever heard of a pure function? 🤔\nIf not, a pure function is a function that always produces the same output if the inputs are the same and has no side effects."
+			},
+			{
+				"tag": "p",
+				"text": "This means that a pure function:"
+			},
+			{
+				"tag": "li",
+				"text": "Does not change data outside its own scope,"
+			},
+			{
+				"tag": "li",
+				"text": "Does not modify the parameters it receives,"
+			},
+			{
+				"tag": "li",
+				"text": "Does not depend on any external data that might change."
+			},
+			{
+				"tag": "h2",
+				"text": "✨ Characteristics of a Pure Function"
+			},
+			{
+				"tag": "li",
+				"text": "Deterministic: The output depends only on the input. If the inputs are the same, the output must also be the same."
+			},
+			{
+				"tag": "li",
+				"text": "No Side Effects: There are no changes to global variables, no altering of parameter values, and no interaction with external elements like databases or filesystems."
+			},
+			{
+				"tag": "p",
+				"text": "Pure functions help in making code more predictable and easier to test. They're commonly used in functional programming and are an essential concept in modern software development."
+			}
+		],
+		"title": "Pure Function"
+	},
+	{
+		"slug": "chatgpt-use-remix-instead-of-next-js",
+		"blocks": [
+			{
+				"tag": "p",
+				"text": "Is anyone aware that ChatGPT doesn't use Next.js anymore?\nIt’s now using Remix instead."
+			},
+			{
+				"tag": "p",
+				"text": "If you don't believe me, try using inspect element and opening the console.\nType window.\nand you'll see suggestions like this:"
+			},
+			{
+				"tag": "h3",
+				"text": "Why Did ChatGPT Migrate from Next.js to Remix?"
+			},
+			{
+				"tag": "p",
+				"text": "When I asked ChatGPT directly, it explained:"
+			},
+			{
+				"tag": "blockquote",
+				"text": "“It's seems Remix was chosen for an improved user experience.”"
+			},
+			{
+				"tag": "p",
+				"text": "It appears that ChatGPT's decision to migrate from Next.js to Remix centers on creating a better user experience.\nRemix is known for its effective server-side rendering (SSR),\nreducing the need for loading states on the client side."
+			},
+			{
+				"tag": "h3",
+				"text": "What Makes Remix Special?"
+			},
+			{
+				"tag": "p",
+				"text": "Remix is designed to minimize the amount of JavaScript on the client,\nleaning more heavily on standard web APIs like the Fetch API and FormData.\nThis approach helps make the application lighter and optimizes modern browser performance."
+			},
+			{
+				"tag": "p",
+				"text": "What about you? Are you on the Next.js team, or thinking of diving into Remix?"
+			}
+		],
+		"title": "ChatGPT now use Remix JS instead of Next JS?"
+	}
+]
