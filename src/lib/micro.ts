@@ -58,8 +58,8 @@ export function setupMicroInteractions(root: HTMLElement) {
 			if (event.button !== 0 && event.pointerType === 'mouse') return;
 			const target = (event.target as Element | null)?.closest<HTMLElement>(PRESS_SELECTOR);
 			if (!target || !root.contains(target)) return;
-			// Never compete with ScrollTrigger scale directly on [data-card]
-			if (target.hasAttribute('data-card')) return;
+			// Never compete with ScrollTrigger scale directly on [data-card] or custom anime controls
+			if (target.hasAttribute('data-card') || target.closest('[data-anime-motion]')) return;
 
 			pressed = target;
 			const isSurface =
@@ -87,7 +87,7 @@ export function setupMicroInteractions(root: HTMLElement) {
 
 		const onClick = (event: MouseEvent) => {
 			const target = (event.target as Element | null)?.closest<HTMLElement>(RIPPLE_SELECTOR);
-			if (!target || !root.contains(target)) return;
+			if (!target || !root.contains(target) || target.closest('[data-anime-motion]')) return;
 			spawnRipple(target, event.clientX, event.clientY, event.detail === 0);
 
 			if (target.classList.contains('theme-toggle')) {

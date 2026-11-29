@@ -1,5 +1,4 @@
-import { redirect } from '@sveltejs/kit';
-import type { EntryGenerator, PageServerLoad } from './$types';
+import type { EntryGenerator, PageLoad } from './$types';
 
 const projects: Record<string, string> = {
 	'forum-gamers': '/work/forum-gamers',
@@ -13,20 +12,15 @@ const projects: Record<string, string> = {
 };
 
 export const prerender = 'auto';
+
 export const entries: EntryGenerator = () => {
 	const list: Array<{ slug?: string }> = [{}];
 	for (const slug of Object.keys(projects)) list.push({ slug });
 	return list;
 };
 
-export const load: PageServerLoad = ({ params }) => {
+export const load: PageLoad = ({ params }) => {
 	const slug = params.slug ?? '';
 	const destination = Object.hasOwn(projects, slug) ? projects[slug] : '/work';
-	redirect(308, destination, {
-		external: [
-			'https://www.skor-cv-mu.my.id',
-			'https://ananda-fiqri.vercel.app',
-			'https://github.com'
-		]
-	});
+	return { destination };
 };

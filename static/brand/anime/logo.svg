@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">Ananda Fiqri — Anime</title>
+  <desc id="desc">An angular forward-leaning AF monogram in off-white on a violet manga badge with a lime full stop and a dark offset edge.</desc>
+  <path d="M18 16h73L80 87H7Z" fill="#0e0d14"/>
+  <path d="M14 9h73L76 80H3Z" fill="#7b2eff" stroke="#0e0d14" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M14 9h73l-1 7H13Z" fill="#ccff00"/>
+  <path fill="#f7f5f7" fill-rule="evenodd" d="m13 65 24-39h15l-5 39H36l1-8h-9l-4 8Zm20-17h6l2-13Z"/>
+  <path fill="#f7f5f7" d="M60 26h22l-3 10H67l-2 7h12l-3 10H62l-4 12H47Z"/>
+  <path d="M74 57h10l-3 8H71Z" fill="#ccff00"/>
+</svg>

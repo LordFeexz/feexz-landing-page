@@ -1,6 +1,6 @@
 export const site = {
 	name: 'Ananda Fiqri',
-	origin: 'https://ananda-fiqri-personal-website.vercel.app',
+	origin: 'https://ananda-fiqri.my.id',
 	description:
 		'Ananda Fiqri is a full-stack software engineer and technical lead in Indonesia working across backend systems, AI-enabled products, and independent software.',
 	location: 'Tebing Tinggi, North Sumatra, Indonesia',

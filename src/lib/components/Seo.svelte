@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { site } from '#lib/content.js';
+	import { serializeJsonLd, type JsonLdGraph } from '#lib/seo-schema.js';
 
 	let {
 		title,
@@ -10,7 +11,8 @@
 		type = 'website',
 		section,
 		tags = [],
-		person = false
+		person = false,
+		schema = null
 	}: {
 		title: string;
 		description?: string;
@@ -21,6 +23,7 @@
 		section?: string;
 		tags?: readonly string[];
 		person?: boolean;
+		schema?: JsonLdGraph | null;
 	} = $props();
 
 	const canonical = $derived(new URL(path, site.origin).href);
@@ -35,16 +38,9 @@
 				: 'image/webp'
 	);
 
-	const jsonLd = JSON.stringify({
-		'@context': 'https://schema.org',
-		'@type': 'Person',
-		name: site.name,
-		url: site.origin,
-		jobTitle: 'Software Engineer',
-		image: `${site.origin}/og/home.png`,
-		sameAs: [site.linkedin, site.github, site.instagram]
-	}).replaceAll('<', '\\u003c');
-	const structuredData = '<script type="application/ld+json">' + jsonLd + '</scr' + 'ipt>';
+	const structuredData = $derived(
+		schema ? '<script type="application/ld+json">' + serializeJsonLd(schema) + '</scr' + 'ipt>' : ''
+	);
 </script>
 
 <svelte:head>
@@ -81,7 +77,7 @@
 	<meta name="twitter:description" content={description} />
 	<meta name="twitter:image" content={socialImage} />
 	<meta name="twitter:image:alt" content={resolvedImageAlt} />
-	{#if person}
+	{#if structuredData}
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -- JSON-LD is serialized with HTML delimiters escaped. -->
 		{@html structuredData}
 	{/if}

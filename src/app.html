@@ -5,10 +5,24 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
 		<script>
-			try {
-				const theme = localStorage.getItem('portfolio-theme');
-				if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-			} catch {}
+			(function () {
+				var root = document.documentElement;
+				try {
+					var theme = localStorage.getItem('portfolio-theme');
+					if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+				} catch {}
+				var urlStyle = null;
+				try {
+					var param = new URLSearchParams(window.location.search).get('theme');
+					if (param === 'anime' || param === 'original') urlStyle = param;
+				} catch {}
+				var storedStyle = null;
+				try {
+					var saved = localStorage.getItem('portfolio-style');
+					if (saved === 'anime' || saved === 'original') storedStyle = saved;
+				} catch {}
+				root.dataset.style = urlStyle || storedStyle || 'original';
+			})();
 		</script>
 		%sveltekit.head%
 	</head>
